@@ -91,8 +91,8 @@ export default function App() {
     const { isRecipientCard: pureCard, hasWish } = layoutStateRef.current;
     if (isNarrow) {
       return {
-        zoom: pureCard ? 1.14 : 1.08,
-        centerYRatio: pureCard ? (hasWish ? 0.58 : 0.54) : (hasWish ? 0.55 : 0.50),
+        zoom: pureCard ? 1.02 : 0.98,
+        centerYRatio: pureCard ? (hasWish ? 0.56 : 0.53) : (hasWish ? 0.53 : 0.49),
       };
     }
     return {
@@ -188,7 +188,7 @@ export default function App() {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d', { alpha: false });
     if (!ctx) return;
 
     const fw = fireworksRef.current!;
@@ -202,7 +202,7 @@ export default function App() {
     }
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
       const w = window.innerWidth;
       const h = window.innerHeight;
       canvas.width = Math.floor(w * dpr);
